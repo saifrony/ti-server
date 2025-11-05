@@ -45,6 +45,7 @@ const run = async () => {
     const usersCollection = client.db('ronTechUser').collection('users');
     const cartsCollection = client.db('ronTechUser').collection('carts');
     const ordersCollection = client.db('ronTechUser').collection("orders");
+    const myProductCollection = client.db('ronTechUser').collection("myProduct");
     const wishlistCollection = client.db('ronTechUser').collection("wishlists");
 
     // Verify Admin Middleware 
@@ -325,19 +326,19 @@ const run = async () => {
     //add new product in usedProductCollection
     app.post('/myProduct', async (req, res) => {
       const product = req.body;
-      const result = await productCollection.insertOne(product);
+      const result = await myProductCollection.insertOne(product);
       // console.log(result)
       res.send(result)
     })
     app.get('/myProduct', async (req, res) => {
-      const products = await productCollection.find().toArray();
+      const products = await myProductCollection.find().toArray();
       res.send(products);
     })
     //single mobile with unic id
     app.get('/myProduct/:id', async (req, res) => {
       const id = req.params.id;
       const query = { _id: new ObjectId(id) };
-      const result = await productCollection.findOne(query);
+      const result = await myProductCollection.findOne(query);
       res.send(result);
     })
 
@@ -347,7 +348,7 @@ const run = async () => {
     app.delete('/myProduct/:id', async (req, res) => {
       const id = req.params.id;
       const query = { _id: new ObjectId(id) }
-      const result = await productCollection.deleteOne(query)
+      const result = await myProductCollection.deleteOne(query)
       // console.log(result);
       res.send(result)
     })
@@ -360,7 +361,7 @@ const run = async () => {
     app.patch("/myProduct/:id", async (req, res) => {
       const id = req.params.id;
       const updatedData = req.body;
-      const result = await productCollection.updateOne(
+      const result = await myProductCollection.updateOne(
         { _id: new ObjectId(id) },
         { $set: updatedData }
       );
